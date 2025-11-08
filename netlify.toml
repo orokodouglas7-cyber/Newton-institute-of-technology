@@ -1,0 +1,57 @@
+# ====================================================================
+# A sample netlify.toml file for a Vite/React Single-Page Application
+# ====================================================================
+
+# --------------------------------------------------------------------
+# 1. Build Settings
+# Configure the build command and the output directory.
+# This section is optional if Netlify auto-detects your Vite project.
+# --------------------------------------------------------------------
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# --------------------------------------------------------------------
+# 2. Redirects for Single-Page Applications (SPAs)
+# This is the most important part for SPAs.
+# The `[[redirects]]` rule ensures that all paths are handled by the
+# index.html file, allowing your React router to manage the routing.
+# --------------------------------------------------------------------
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# --------------------------------------------------------------------
+# 3. Environment Variables (Optional)
+# You can set environment variables here that will be available
+# during the build process. These are helpful for things like API keys.
+# Note: DO NOT store sensitive keys here directly. Use the Netlify UI
+# for secrets, as these are public.
+# --------------------------------------------------------------------
+[build.environment]
+  # Example variable. To access this in your Vite app, use `import.meta.env.VITE_APP_VARIABLE`.
+  # VITE_APP_VARIABLE = "Some public value here"
+
+# --------------------------------------------------------------------
+# 4. Custom Headers (Optional)
+# You can add custom HTTP headers to improve security or performance.
+# --------------------------------------------------------------------
+[[headers]]
+  for = "/*" # Apply these headers to all pages
+  [headers.values]
+    # A good security header to prevent clickjacking
+    X-Frame-Options = "DENY"
+    # Content Security Policy (CSP) headers are a great security practice
+    # Adjust this policy to fit your app's needs. This is just an example.
+    # Content-Security-Policy = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'"
+
+# --------------------------------------------------------------------
+# 5. Redirect for a specific path (Optional)
+# You can add additional redirects for specific cases, like a legacy page.
+# This will be processed before the SPA rule if it is listed first.
+# --------------------------------------------------------------------
+# [[redirects]]
+#   from = "/old-page"
+#   to = "/new-page"
+#   status = 301 # Permanent redirect
